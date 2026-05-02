@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400;1,9..40,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-accent: #1A3E7A;
+  --color-accent-hover: #122D5E;
+  --color-white: #FFFFFF;
+  --color-surface-alt: #F4F4F4;
+  --color-surface-dark: #0E1117;
+  --color-fg-primary: #0E1117;
+  --color-fg-secondary: #393C41;
+  --color-fg-tertiary: #5C5E62;
+  --color-fg-placeholder: #8E8E8E;
+  --color-border-light: #EEEEEE;
+  --color-border-mid: #D0D1D2;
+  --color-frost: rgba(255, 255, 255, 0.75);
+  --color-overlay: rgba(14, 17, 23, 0.55);
+  --ease-brand: cubic-bezier(0.5, 0, 0, 0.75);
+  --transition: 0.33s cubic-bezier(0.5, 0, 0, 0.75);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  background-color: #ffffff;
+  color: var(--color-fg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #f4f4f4;
+}
+::-webkit-scrollbar-thumb {
+  background: #d0d1d2;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1A3E7A;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 28px;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--transition);
+  text-decoration: none;
+  white-space: nowrap;
+  font-family: inherit;
+  letter-spacing: 0.01em;
+}
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.btn-secondary-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 28px;
+  background-color: transparent;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition);
+  text-decoration: none;
+  white-space: nowrap;
+  font-family: inherit;
+  letter-spacing: 0.01em;
+}
+.btn-secondary-light:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.btn-secondary-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 28px;
+  background-color: transparent;
+  color: var(--color-fg-primary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  border-radius: 4px;
+  border: 1px solid var(--color-border-mid);
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition);
+  text-decoration: none;
+  white-space: nowrap;
+  font-family: inherit;
+  letter-spacing: 0.01em;
+}
+.btn-secondary-dark:hover {
+  background-color: var(--color-surface-alt);
+  border-color: var(--color-fg-primary);
+}
+
+/* Clip overflow for reveal animations */
+.clip-reveal {
+  overflow: hidden;
+}
+
+/* Horizontal rule animation */
+.rule-animate {
+  transform-origin: left center;
+}
+
+/* Form inputs */
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-fg-primary);
+  background-color: #ffffff;
+  border: 1px solid var(--color-border-mid);
+  border-radius: 0;
+  outline: none;
+  transition: border-color var(--transition);
+  appearance: none;
+}
+.form-input::placeholder {
+  color: var(--color-fg-placeholder);
+}
+.form-input:focus {
+  border-color: var(--color-accent);
+}
+.form-select {
+  width: 100%;
+  padding: 12px 40px 12px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-fg-primary);
+  background-color: #ffffff;
+  border: 1px solid var(--color-border-mid);
+  border-radius: 0;
+  outline: none;
+  transition: border-color var(--transition);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235C5E62' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  cursor: pointer;
+}
+.form-select:focus {
+  border-color: var(--color-accent);
+}
+
+/* Scroll indicator */
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(8px); opacity: 1; }
+}
+.scroll-indicator-inner {
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+/* Responsive: collapse grids on mobile */
+@media (max-width: 768px) {
+  .about-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+  .pillars-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .pillars-grid > div {
+    border-left: none !important;
+    padding-left: 0 !important;
+    border-top: 1px solid #EEEEEE;
+    padding-top: 36px;
+  }
+  .service-card {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+  .service-card > *:last-child {
+    text-align: left !important;
+  }
+  /* Contact form: single column on mobile */
+  .contact-form-field[style*="gridColumn: '1 / 2'"],
+  .contact-form-field[style*="gridColumn: '2 / 3'"] {
+    grid-column: 1 / -1 !important;
+  }
+  footer [style*="grid-template-columns: repeat(4"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  [style*="padding: 96px 40px"] {
+    padding: 64px 24px !important;
+  }
+  [style*="padding: 88px 40px"] {
+    padding: 64px 24px !important;
+  }
+  [style*="padding: '0 40px 96px'"] {
+    padding: 0 24px 64px !important;
+  }
+}
+
